@@ -25,6 +25,13 @@ def post_pdf(data: bytes, **form):
     )
 
 
+def preflight(origin: str):
+    return client.options(
+        "/questions",
+        headers={"Origin": origin, "Access-Control-Request-Method": "POST"},
+    )
+
+
 def test_health():
     response = client.get("/health")
     assert response.status_code == 200
@@ -68,3 +75,15 @@ def test_rejects_a_file_over_the_size_limit():
 
 def test_requires_a_file():
     assert client.post("/questions").status_code == 422
+
+
+def test_allows_lovable_and_local_origins():
+    for origin in ["https://my-app.lovable.app", "http://localhost:5173"]:
+        response = preflight(origin)
+        assert response.status_code == 200
+        assert response.headers["access-control-allow-origin"] == origin
+
+
+def test_does_not_allow_other_origins():
+    response = preflight("https://evil.example.com")
+    assert "access-control-allow-origin" not in response.headers
