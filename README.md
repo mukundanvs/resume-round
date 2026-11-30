@@ -19,7 +19,8 @@ answer covers.
 |---|---|
 | Resume PDF reading and cleaning | done |
 | Redaction of contact details | done |
-| Question generation | planned |
+| Question generation from a built-in question bank | done |
+| Model-written questions | planned |
 | API and React frontend | planned |
 | Docker and deployment | planned |
 
