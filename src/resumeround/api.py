@@ -1,7 +1,9 @@
+import os
 from dataclasses import asdict
 from typing import Annotated
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 
 from resumeround import __version__
 from resumeround.questions import generate_questions
@@ -11,7 +13,23 @@ from resumeround.skills import find_skills
 
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 
+# Browsers only let a page call this API if the page's website is allowed. Local
+# development and Lovable sites are allowed by default; add your own site with the
+# RESUMEROUND_ORIGINS environment variable (comma-separated).
+ALLOWED_ORIGIN_REGEX = (
+    r"https://([a-z0-9-]+\.)*(lovable\.app|lovableproject\.com)"
+    r"|http://(localhost|127\.0\.0\.1)(:\d+)?"
+)
+EXTRA_ORIGINS = [o.strip() for o in os.getenv("RESUMEROUND_ORIGINS", "").split(",") if o.strip()]
+
 app = FastAPI(title="ResumeRound", version=__version__)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=EXTRA_ORIGINS,
+    allow_origin_regex=ALLOWED_ORIGIN_REGEX,
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)
 
 
 @app.get("/health")
