@@ -86,3 +86,13 @@ def test_finds_name_when_contact_details_share_the_line():
     result = redact(text)
     assert "MUKUNDAN" not in result.text
     assert result.text.startswith("[NAME]")
+
+
+def test_uses_the_name_you_provide():
+    result = redact("Backend Developer\nPriya Sharma built a Flask app.", name="Priya Sharma")
+    assert "Priya" not in result.text
+    assert result.counts["name"] == 1
+
+
+def test_blank_name_falls_back_to_the_guess():
+    assert redact("Jane Doe\nhello", name="  ").text.startswith("[NAME]")

@@ -42,11 +42,15 @@ def find_name(text: str) -> str | None:
     return " ".join(words)
 
 
-def redact(text: str) -> RedactionResult:
-    """Replace personal details with placeholders and count what was removed."""
+def redact(text: str, name: str | None = None) -> RedactionResult:
+    """Replace personal details with placeholders and count what was removed.
+
+    A name given by the user is used as is; otherwise the name is guessed from the
+    first line of the text.
+    """
     counts = {"name": 0, "email": 0, "link": 0, "phone": 0}
 
-    name = find_name(text)
+    name = name.strip() if name and name.strip() else find_name(text)
     if name:
         pattern = r"\s+".join(re.escape(word) for word in name.split())
         text, counts["name"] = re.subn(pattern, "[NAME]", text, flags=re.IGNORECASE)
