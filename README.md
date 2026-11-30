@@ -18,7 +18,7 @@ answer covers.
 | Stage | State |
 |---|---|
 | Resume PDF reading and cleaning | done |
-| Redaction of contact details | planned |
+| Redaction of contact details | done |
 | Question generation | planned |
 | API and React frontend | planned |
 | Docker and deployment | planned |
