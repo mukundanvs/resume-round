@@ -1,0 +1,40 @@
+# ResumeRound
+
+[![CI](https://github.com/mukundanvs/resume-round/actions/workflows/ci.yml/badge.svg)](https://github.com/mukundanvs/resume-round/actions/workflows/ci.yml)
+
+Upload your resume and get a practice interview built from it: questions about
+your own projects, skills and experience, each with a note on what a good
+answer covers.
+
+## Planned features
+- Resume PDF reading with clear error messages
+- Removal of personal details before anything leaves the server
+- Questions in categories: projects, technical, behavioural
+- Practice mode with a timer
+- A built-in question bank so the site still works without a language model
+
+## Status
+
+| Stage | State |
+|---|---|
+| Resume PDF reading and cleaning | done |
+| Redaction of contact details | planned |
+| Question generation | planned |
+| API and React frontend | planned |
+| Docker and deployment | planned |
+
+## Privacy
+Resumes are processed in memory and never stored. Contact details are removed
+before any text is sent to a model.
+
+## Development
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements-dev.txt
+python -m ruff check .
+python -m pytest
+```
+
+## Licence
+MIT
