@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from resumeround.questions import generate_questions
 from resumeround.redaction import redact
 from resumeround.resume import extract_resume_text
 
@@ -21,3 +22,13 @@ def test_sample_resume_keeps_the_useful_content():
 
     for kept in ["Campus Event Planner", "Bus Delay Predictor", "FastAPI", "Sample Tech Solutions"]:
         assert kept in result.text
+
+
+def test_sample_resume_produces_a_full_practice_interview():
+    result = redact(extract_resume_text(SAMPLE.read_bytes()))
+    questions = generate_questions(result.text)
+
+    assert {q.category for q in questions} == {"project", "technical", "behavioural"}
+    assert any("Campus Event Planner" in q.text for q in questions)
+    for q in questions:
+        assert "arun" not in q.text.lower()
