@@ -1,0 +1,16 @@
+[project]
+name = "resume-round"
+version = "0.1.0"
+description = "Interview questions generated from your resume."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
