@@ -37,6 +37,18 @@ pip install -r requirements-dev.txt
 python -m ruff check .
 python -m pytest
 ```
+## Run the API
+```bash
+python -m uvicorn resumeround.api:app --reload --app-dir src
+```
+Open http://127.0.0.1:8000/docs, choose **POST /questions**, upload a PDF, and press Execute.
+
+## Run with Docker
+```bash
+docker build -t resume-round .
+docker run -p 8000:8000 resume-round
+```
+The API is then at http://127.0.0.1:8000/docs.
 
 ## Licence
 MIT
